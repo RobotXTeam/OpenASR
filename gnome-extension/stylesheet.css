@@ -1,0 +1,99 @@
+/* Speech2Text GNOME Extension Styles
+ * Designed to match GNOME's native OSD (volume, brightness) aesthetic
+ */
+
+/* ==================== OSD Container ==================== */
+
+.s2t-osd-window {
+    background-color: rgba(0, 0, 0, 0.88);
+    border-radius: 999px;
+    padding: 10px 18px;
+    margin-bottom: 4em;
+    spacing: 8px;
+    min-width: 190px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* ==================== Icon ==================== */
+
+.s2t-osd-icon {
+    icon-size: 1.1em;
+    color: #ffffff;
+}
+
+.s2t-osd-icon.recording {
+    color: #ffffff;
+}
+
+.s2t-osd-icon.transcribing {
+    color: #ffffff;
+}
+
+.s2t-osd-icon.error {
+    color: #ffffff;
+}
+
+.s2t-osd-icon.success {
+    color: #ffffff;
+}
+
+/* ==================== Labels ==================== */
+
+.s2t-osd-title {
+    font-size: 0.78em;
+    font-weight: bold;
+    color: #ffffff;
+    text-align: center;
+}
+
+.s2t-osd-subtitle {
+    font-size: 0.62em;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+}
+
+/* ==================== Level Meter ==================== */
+
+.s2t-level-bar {
+    height: 4px;
+    width: 130px;
+    min-width: 130px;
+    background-color: rgba(255, 255, 255, 0.22);
+    border-radius: 4px;
+}
+
+.s2t-level-fill {
+    height: 4px;
+    width: 6px;
+    background-color: #ffffff;
+    border-radius: 4px;
+}
+
+/* ==================== Error Notification ==================== */
+
+.s2t-error-notification {
+    background-color: rgba(0, 0, 0, 0.9);
+    border-radius: 10px;
+    padding: 12px 18px;
+    spacing: 8px;
+}
+
+.s2t-error-icon {
+    icon-size: 1.5em;
+    color: #ffffff;
+}
+
+.s2t-error-text {
+    font-size: 0.9em;
+    color: #ffffff;
+}
+
+/* ==================== Panel Indicator ==================== */
+
+.s2t-panel-icon {
+    icon-size: 16px;
+}
+
+.s2t-panel-icon.recording {
+    color: #ffffff;
+}

@@ -1,0 +1,25 @@
+[Unit]
+Description=Speech2Text D-Bus Service
+After=graphical-session.target pulseaudio.service pipewire.service
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+BusName=org.speech2text.Service
+ExecStart=/usr/bin/python3.10 /home/steven/work/cli/OpenASR/dbus-service/service.py
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONPATH=/home/steven/work/cli/OpenASR/dbus-service
+Environment=HOME=/home/steven
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=speech2text
+
+# Resource limits
+MemoryMax=2G
+CPUQuota=80%
+
+[Install]
+WantedBy=graphical-session.target

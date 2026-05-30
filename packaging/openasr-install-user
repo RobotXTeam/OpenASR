@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=$XDG_RUNTIME_DIR/bus}"
+
+gnome-extensions disable speech2text@local 2>/dev/null || true
+
+mkdir -p "$HOME/.local/share/dbus-1/services"
+if [ -f "$HOME/.local/share/dbus-1/services/org.speech2text.service" ]; then
+  mv "$HOME/.local/share/dbus-1/services/org.speech2text.service" \
+    "$HOME/.local/share/dbus-1/services/org.speech2text.service.disabled.$(date +%Y%m%d%H%M%S)"
+fi
+
+systemctl --user daemon-reload
+systemctl --user enable --now speech2text.service openasr-hotkey.service openasr-esc-cancel.service openasr-osd.service
+
+echo "OpenASR user services enabled."
+systemctl --user --no-pager --full status speech2text.service openasr-hotkey.service openasr-esc-cancel.service openasr-osd.service | sed -n '1,80p'
+

@@ -1,0 +1,21 @@
+[Unit]
+Description=OpenASR Qt black and white OSD
+After=graphical-session.target speech2text.service
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/steven/work/cli/OpenASR/scripts/openasr-qt-osd.py
+Restart=on-failure
+RestartSec=2
+Environment=PYTHONUNBUFFERED=1
+Environment=HOME=/home/steven
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+Environment=WAYLAND_DISPLAY=wayland-0
+Environment=DISPLAY=:0
+Environment=QT_QPA_PLATFORM=xcb
+Environment=XAUTHORITY=/run/user/1000/.mutter-Xwaylandauth.F3UTP3
+
+[Install]
+WantedBy=graphical-session.target

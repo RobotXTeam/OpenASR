@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.speech2text"
+          path="/org/gnome/shell/extensions/speech2text/">
+
+    <!-- Hotkey for toggle recording -->
+    <key name="toggle-recording" type="as">
+      <default>['F2']</default>
+      <summary>Toggle Recording Hotkey</summary>
+      <description>Keybinding to toggle voice recording</description>
+    </key>
+
+    <!-- Auto-start service with extension -->
+    <key name="auto-start-service" type="b">
+      <default>true</default>
+      <summary>Auto-start Service</summary>
+      <description>Automatically start the Speech2Text D-Bus service when the extension loads</description>
+    </key>
+
+    <!-- Show OSD notifications -->
+    <key name="show-osd" type="b">
+      <default>true</default>
+      <summary>Show OSD</summary>
+      <description>Show on-screen display for recording state</description>
+    </key>
+
+    <!-- Auto-inject text after transcription -->
+    <key name="auto-inject" type="b">
+      <default>true</default>
+      <summary>Auto-inject Text</summary>
+      <description>Automatically inject transcribed text into focused application</description>
+    </key>
+
+    <!-- Language hint -->
+    <key name="language" type="s">
+      <default>'zh'</default>
+      <summary>Language</summary>
+      <description>Language hint for speech recognition (zh, en, etc.)</description>
+    </key>
+
+  </schema>
+</schemalist>

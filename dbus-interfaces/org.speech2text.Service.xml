@@ -1,0 +1,137 @@
+<!DOCTYPE node PUBLIC
+  "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+  "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+
+<!--
+  Speech2Text D-Bus Interface
+  Service: org.speech2text.Service
+  Object:  /org/speech2text/Service
+-->
+
+<node>
+  <interface name="org.speech2text.Service">
+
+    <!-- ==================== Methods ==================== -->
+
+    <!-- Toggle recording: starts if idle, stops if recording -->
+    <method name="ToggleRecording">
+      <arg name="success" type="b" direction="out"/>
+      <arg name="message" type="s" direction="out"/>
+    </method>
+
+    <!-- Explicit start recording -->
+    <method name="StartRecording">
+      <arg name="success" type="b" direction="out"/>
+      <arg name="message" type="s" direction="out"/>
+    </method>
+
+    <!-- Explicit stop recording and transcribe -->
+    <method name="StopRecording">
+      <arg name="success" type="b" direction="out"/>
+      <arg name="message" type="s" direction="out"/>
+    </method>
+
+    <!-- Cancel current recording without transcribing -->
+    <method name="CancelRecording">
+      <arg name="success" type="b" direction="out"/>
+    </method>
+
+    <!-- Get current service state -->
+    <method name="GetState">
+      <arg name="state" type="s" direction="out"/>
+      <!-- Possible states: "idle", "recording", "transcribing", "error" -->
+    </method>
+
+    <!-- List available ASR providers -->
+    <method name="ListProviders">
+      <arg name="providers" type="as" direction="out"/>
+    </method>
+
+    <!-- Get current provider name -->
+    <method name="GetProvider">
+      <arg name="provider" type="s" direction="out"/>
+    </method>
+
+    <!-- Switch ASR provider -->
+    <method name="SetProvider">
+      <arg name="provider_name" type="s" direction="in"/>
+      <arg name="success" type="b" direction="out"/>
+      <arg name="message" type="s" direction="out"/>
+    </method>
+
+    <!-- List available models for current provider -->
+    <method name="ListModels">
+      <arg name="models" type="as" direction="out"/>
+    </method>
+
+    <!-- Get current model name -->
+    <method name="GetModel">
+      <arg name="model" type="s" direction="out"/>
+    </method>
+
+    <!-- Switch model -->
+    <method name="SetModel">
+      <arg name="model_name" type="s" direction="in"/>
+      <arg name="success" type="b" direction="out"/>
+      <arg name="message" type="s" direction="out"/>
+    </method>
+
+    <!-- Get service version -->
+    <method name="GetVersion">
+      <arg name="version" type="s" direction="out"/>
+    </method>
+
+    <!-- Ping to check if service is alive -->
+    <method name="Ping">
+      <arg name="alive" type="b" direction="out"/>
+    </method>
+
+    <!-- Current input level for recording OSD, 0.0-1.0 -->
+    <method name="GetAudioLevel">
+      <arg name="level" type="d" direction="out"/>
+    </method>
+
+    <!-- ==================== Signals ==================== -->
+
+    <!-- State changed signal -->
+    <signal name="StateChanged">
+      <arg name="old_state" type="s"/>
+      <arg name="new_state" type="s"/>
+    </signal>
+
+    <!-- Transcription result -->
+    <signal name="TranscriptionResult">
+      <arg name="text" type="s"/>
+      <arg name="language" type="s"/>
+      <arg name="duration_seconds" type="d"/>
+      <arg name="processing_time_seconds" type="d"/>
+    </signal>
+
+    <!-- Error occurred -->
+    <signal name="Error">
+      <arg name="error_code" type="s"/>
+      <arg name="error_message" type="s"/>
+    </signal>
+
+    <!-- Log message (for debugging) -->
+    <signal name="Log">
+      <arg name="level" type="s"/>
+      <arg name="message" type="s"/>
+    </signal>
+
+    <!-- ==================== Properties ==================== -->
+
+    <!-- Current state: idle, recording, transcribing, error -->
+    <property name="State" type="s" access="read"/>
+
+    <!-- Current provider name -->
+    <property name="Provider" type="s" access="read"/>
+
+    <!-- Current model name -->
+    <property name="Model" type="s" access="read"/>
+
+    <!-- Service version -->
+    <property name="Version" type="s" access="read"/>
+
+  </interface>
+</node>

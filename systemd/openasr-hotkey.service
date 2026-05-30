@@ -1,0 +1,15 @@
+[Unit]
+Description=OpenASR F8 hotkey listener
+After=graphical-session.target speech2text.service
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/steven/work/cli/OpenASR/scripts/openasr-hotkey.py
+Restart=on-failure
+RestartSec=2
+Environment=PYTHONUNBUFFERED=1
+Environment=HOME=/home/steven
+
+[Install]
+WantedBy=graphical-session.target

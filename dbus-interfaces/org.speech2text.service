@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.speech2text.Service
+Exec=/usr/bin/python3.10 /home/steven/speech2text-gnome/dbus-service/service.py
+User=steven

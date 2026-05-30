@@ -1,0 +1,10 @@
+{
+  "uuid": "speech2text@local",
+  "name": "Speech2Text Voice Input",
+  "description": "System-level offline voice input with GNOME-native OSD. Press F8 to toggle recording. Supports multiple ASR backends (Faster-Whisper, Whisper, Vosk, etc.).",
+  "version": 1,
+  "shell-version": ["42"],
+  "url": "https://github.com/local/speech2text-gnome",
+  "settings-schema": "org.gnome.shell.extensions.speech2text",
+  "gettext-domain": "speech2text"
+}
